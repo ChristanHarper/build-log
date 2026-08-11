@@ -23,6 +23,15 @@ REPOS:                                 2 active job repos (portal +
 SPAN:                                  2026-05-11 to present, ongoing
 ```
 
+## short on time, read these four
+
+```
+02-integrations.md        a bug fix that looked done, wasn't, and why
+03-ai-features.md         hitting a hard limit in the AI provider's own API
+11-trip-audit.md          rules deleted after real usage proved them noise
+14-samsara-migration.md   reverse-engineering an undocumented API sequence
+```
+
 ## what this is not
 
 - Not the real codebase. No real credentials, no customer data, no employee
