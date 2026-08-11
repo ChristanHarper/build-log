@@ -73,7 +73,7 @@ Grouped below by subject instead, for actual navigation.
 | [`13-fleet-inspections.md`](13-fleet-inspections.md) | fleet telematics integration, regulatory vehicle inspection tracking |
 | [`14-samsara-migration.md`](14-samsara-migration.md) | reverse-engineering a vendor API to migrate years of maintenance history |
 | [`15-billing-quote-tools.md`](15-billing-quote-tools.md) | billing detail view, revenue dashboard, quote calculator, spreadsheet functions |
-| [`16-dispatch-tools.md`](16-dispatch-tools.md) | dispatch board, a browser extension, a "no data means unknown" bug fixed twice |
+| [`16-dispatch-tools.md`](16-dispatch-tools.md) | dispatch board, a browser extension, a "no data means unknown" bug |
 | [`17-directory-contacts.md`](17-directory-contacts.md) | one customer identity unified across every channel |
 | [`05-seo-ads.md`](05-seo-ads.md) | technical SEO audit, paid search campaign setup |
 | [`06-architecture-viz.md`](06-architecture-viz.md) | internal tool: live system map of every data source feeding the company DB |

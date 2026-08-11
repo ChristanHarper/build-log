@@ -44,10 +44,24 @@ not buried:
 - 02: a "fixed" dispatch-cache bug that wasn't actually fixed, caught by
   the original reporter following up
 - 02: an exact-match name search that silently assigned the wrong person
+- 03: driver name search returning zero results on a full "First Last"
+  query, a separate bug from the one logged in 02
+- 03: conversation sessions keyed wrong, causing multi-turn corrections to
+  not stick
 - 04: a status calculation reading one of three possible values instead of
   comparing all three
 - 05: an ad platform silently defaulting a setting back on after it had
   already been turned off earlier in the same session
+- 11: multiple audit rules shipped, then deleted after real usage showed
+  they were flagging normal behavior, not real errors
+- 12: a mobile layout approach that had to be abandoned and rebuilt, not
+  patched into working
+- 13: an external vendor's field names not matching what the code
+  expected, silently breaking auto-fill
+- 04 and 13, same bug in two unrelated features: a bare date string parsed
+  as UTC, displaying one day early
+- 16: "no data" from a lookup defaulting to a positive answer instead of
+  an explicit unknown state
 
 None of these were caught by the AI reviewing its own work in isolation.
 Every one was caught because a human looked at the actual result, in the
@@ -55,8 +69,8 @@ actual system, and said it was wrong.
 
 ## what actually changed over three months
 
-Early entries (01, May) show fixes applied directly. Later entries (02
-onward) show a read-only-check-first pattern, a written list of "what else
+Early entries (18 and 01, May) show fixes applied directly. Later entries
+show a read-only-check-first pattern, a written list of "what else
 reads this data" before changing shared data, and a habit of asking a
 domain expert why data looks a certain way before assuming the code is
 broken. That pattern wasn't there from day one. It came from getting

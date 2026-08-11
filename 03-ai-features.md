@@ -133,7 +133,7 @@ action a driver receives, not just a status label change in this portal.
 NOTE: driver assignment specifically went through two real bugs before it
 was reliable: an early version of driver name search returned zero
 results on a full "First Last" query and needed a surname-based fallback,
-and once and that fallback existed, an even earlier version of narrowing
+and once that fallback existed, an even earlier version of narrowing
 it back down to one person is the exact-match bug already logged in the
 integrations file, both against the same underlying feature.
 
