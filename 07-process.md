@@ -1,0 +1,71 @@
+# 07. process, logged honestly
+
+This file answers one question directly: who actually did what.
+
+---
+
+## division of labor, observed across every entry in this log
+
+HUMAN, consistently:
+- identifies the real problem from actual business operations, not a
+  hypothetical
+- sets priority and scope
+- makes judgment calls that need business context an AI doesn't have
+  (what's competitively sensitive, what a customer account should be
+  charged, whether a decision needs sign-off from someone else)
+- executes anything requiring an authenticated session in a real third-party
+  console that can't be scripted from outside (ad platform setup, some
+  vendor admin actions)
+- tests the actual result against reality and reports back when a fix that
+  looked correct wasn't
+- reads and approves before anything customer-facing or billing-adjacent
+  goes out
+
+AI, consistently:
+- writes the code
+- investigates root cause when a bug report doesn't match the obvious
+  explanation
+- drafts content (emails, ad copy, documentation) grounded in facts it was
+  given, not invented
+- runs read-only checks before any destructive or live change
+- flags risk and asks before an action that's hard to reverse (a live
+  production write, a public repo, spending real money) instead of
+  proceeding on its own judgment
+- catches and logs its own earlier mistakes when new information shows one
+  was wrong, instead of leaving it uncorrected
+
+## corrections logged in this repo, specifically
+
+Every numbered file above contains at least one entry where a first attempt
+was wrong and a human caught it. Listed together here on purpose, so it's
+not buried:
+
+- 01: a permission check that only lived in the frontend
+- 02: a "fixed" dispatch-cache bug that wasn't actually fixed, caught by
+  the original reporter following up
+- 02: an exact-match name search that silently assigned the wrong person
+- 04: a status calculation reading one of three possible values instead of
+  comparing all three
+- 05: an ad platform silently defaulting a setting back on after it had
+  already been turned off earlier in the same session
+
+None of these were caught by the AI reviewing its own work in isolation.
+Every one was caught because a human looked at the actual result, in the
+actual system, and said it was wrong.
+
+## what actually changed over three months
+
+Early entries (01, May) show fixes applied directly. Later entries (02
+onward) show a read-only-check-first pattern, a written list of "what else
+reads this data" before changing shared data, and a habit of asking a
+domain expert why data looks a certain way before assuming the code is
+broken. That pattern wasn't there from day one. It came from getting
+burned by its absence, logged in the entries above, not from a rule
+someone stated up front.
+
+## on the repo you're reading right now
+
+This portfolio itself was built the same way. Direction ("public repo,
+company-safe, no exposed internals, written like a log, no em dashes") came
+from a human. Content was written by AI, then this section, describing that
+fact, was also written by AI. Read the rest of this repo with that in mind.
