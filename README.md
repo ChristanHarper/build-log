@@ -60,6 +60,8 @@ external:   third-party reservation/dispatch platform (rest api + browser
 | [`05-seo-ads.md`](05-seo-ads.md) | technical SEO audit, paid search campaign setup |
 | [`06-architecture-viz.md`](06-architecture-viz.md) | internal tool: live system map of every data source feeding the company DB |
 | [`07-process.md`](07-process.md) | honest account of how the human/AI split actually worked, session to session |
+| [`08-personal-site.md`](08-personal-site.md) | personal site, not job work, included because it's real and ongoing |
+| [`09-ongodnocap.md`](09-ongodnocap.md) | a joke project (parody investment firm) built with real technical discipline anyway |
 
 ## how to read the entries
 
