@@ -70,6 +70,44 @@ accounted for. Same class of bug shows up again later (see 02, dispatch
 grid caching). Started keeping an explicit list of "what else reads this"
 for shared data after this.
 
+[range] ROLES AND PERMISSIONS, EXPANDED
+DIRECTION: human wanted more than two roles, and page-level access that
+could be configured, not hardcoded per role.
+BUILD: ai rebuilt as four permission tiers with configurable per-page
+access, plus nav visibility that follows the same configured permissions
+instead of a separate hardcoded list (an earlier version had these two
+things drift out of sync with each other).
+
+[range] IDENTITY BUGS, PERSONNEL DATA
+REPORTED: training records for a driver went missing after that driver's
+profile was renamed.
+BUILD: ai found the training log matched a driver by exact-string name
+comparison, not by the record's own stable ID. A rename silently orphaned
+that driver's whole training history, no error, just an empty tab.
+Fixed to join on ID. Logged as the same class of bug as anything else in
+this codebase that references "a person" by name string instead of ID.
+NOTE: a separate, similar tool (a "merge two driver records into one"
+utility) had its own version of this problem, an early version silently
+failed to apply the merge. Rebuilt as explicit manual dropdowns instead of
+automatic fuzzy matching, trading a little convenience for something that
+reliably does what it says.
+
+[range] DATA COMPLETENESS
+DIRECTION: human found 9 employees were missing from the personnel
+collection entirely, not a bug, just never imported.
+BUILD: ai added them, and separately extended the employee-ID import
+process to match on phone number with a confirmed-nickname override list,
+since name-only matching against an external payroll ID source was
+missing real people whose name on file didn't match exactly.
+
+[range] SECURITY + RELIABILITY PASS
+DIRECTION: human asked for a dedicated pass, not tied to one specific bug
+report.
+BUILD: ai found and fixed four separate reliability issues across
+personnel, roster, and compliance in the same pass, plus general
+architectural cleanup logged as its own commit rather than folded
+silently into unrelated feature work.
+
 ---
 
 ## what I can say I understand now that I didn't in May

@@ -7,16 +7,45 @@ auth mechanics, and vendor-specific quirks are deliberately left out.
 
 ---
 
-[2026-05 to 2026-06] DATA SYNC
-DIRECTION: human, needed the vendor platform's data mirrored into the
-internal database so the rest of the portal could query it fast, without
-hitting the vendor's system live on every page load.
+[2026-05] FIRST SYNC: BROWSER SCRAPER
+BUILD: ai. no usable API existed yet at this point, sync ran through a
+headless browser driving the vendor's own admin website, same mechanism
+as the very first commit in this whole project (see foundations file).
+NOTE: this was later replaced entirely, kept here because the replacement
+is worth logging as a real architectural upgrade, not because the first
+version was a mistake, it was the only option at the time.
+
+[2026-05 to 2026-06] REPLACED WITH REAL HTTP SYNC
+DIRECTION: human, wanted the sync off browser automation, which is slow
+and fragile, and onto real HTTP calls once enough of the vendor's actual
+API surface was understood.
 BUILD: ai. combination of a documented REST API (partial data, needs an
 auth token minted through a login flow, not a plain API key) and a
 legacy internal endpoint the vendor's own admin UI uses (faster, but
-returns summarized/truncated data). Sync job merges both.
+returns summarized/truncated data, notably a placeholder image instead of
+real text for any reservation note). Sync job merges both, including a
+separate step that harvests a bearer token by driving the vendor's newer
+web app just far enough to capture the token it mints on login, then uses
+that token for direct API calls afterward rather than browser-driving the
+whole flow every time.
 RESULT: scheduled sync job, two-tier (fast rolling window + slower full
-backfill), running unattended.
+backfill), running unattended, no browser needed for the steady-state
+sync path.
+
+[range] BUG: money fields silently truncated
+REPORTED: found during a data-quality review, not a customer report.
+BUILD: ai found the vendor API returns money fields as formatted strings
+with thousands separators ("1,100.00"), and the code was parsing them with
+a plain float parser that stops at the first non-numeric character, so
+any trip total over a thousand dollars silently became "1", losing
+everything after the comma.
+RESULT: strip separators before parsing, applied everywhere a vendor money
+field gets read, not just the one place it was first found.
+
+[range] REMOVED (GHOST) RECORDS
+BUILD: ai added a check to remove locally-synced trips that no longer
+exist on the vendor's side at all (deleted upstream), so a cancelled or
+merged reservation doesn't linger in the internal database forever.
 
 [2026-07] CUSTOMER-FACING BOOKING PATH
 DIRECTION: human, wanted a second, cleaner API surface (separate from the

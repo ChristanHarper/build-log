@@ -14,9 +14,13 @@ Not a demo. Not a tutorial. A record of what got built, what broke, what I
 directed vs what the AI wrote, and what I actually learned doing it.
 
 ```
-COMMITS: 639, real work account, not this portfolio account
-REPOS:   2 active (portal + internal docs/ops), 1 dormant sandbox
-SPAN:    2026-05-11 to present, still ongoing
+COMMITS (job account, neumannlimo):    639
+COMMITS (personal account, this one):  73+ across personal-site,
+                                        ongodnocap, and older coursework
+REPOS:                                 2 active job repos (portal +
+                                        internal docs/ops), 1 dormant
+                                        sandbox, 2 active personal repos
+SPAN:                                  2026-05-11 to present, ongoing
 ```
 
 ## what this is not
@@ -51,15 +55,34 @@ external:   third-party reservation/dispatch platform (rest api + browser
 
 ## index
 
+File numbers are the order this log was written in, not a topic order.
+Grouped below by subject instead, for actual navigation.
+
+### the job
+
 | file | covers |
 |---|---|
-| [`01-portal-core.md`](01-portal-core.md) | staff portal bootstrap, auth, roster/driver management |
+| [`18-foundations.md`](18-foundations.md) | the real origin, first 48 hours, before any system below existed |
+| [`01-portal-core.md`](01-portal-core.md) | auth, roles/permissions, roster/driver management, personnel data integrity |
 | [`02-integrations.md`](02-integrations.md) | third-party api integration, reverse-engineering undocumented behavior |
-| [`03-ai-features.md`](03-ai-features.md) | AI features built into the product itself (not just used to build it) |
-| [`04-compliance-forms.md`](04-compliance-forms.md) | regulatory tracking, generated PDF forms, print-accuracy work |
+| [`03-ai-features.md`](03-ai-features.md) | AI features built into the product itself: inbound triage + staff chat assistant |
+| [`04-compliance-forms.md`](04-compliance-forms.md) | regulatory cert tracking, two official forms rebuilt print-accurate |
+| [`10-texting-messaging.md`](10-texting-messaging.md) | two-way customer SMS/MMS through an internal chat app |
+| [`11-trip-audit.md`](11-trip-audit.md) | rules engine catching data errors, tuned against real false positives |
+| [`12-scheduler-timeoff.md`](12-scheduler-timeoff.md) | staff scheduling app, time-off approval flow, several real redesigns |
+| [`13-fleet-inspections.md`](13-fleet-inspections.md) | fleet telematics integration, regulatory vehicle inspection tracking |
+| [`14-samsara-migration.md`](14-samsara-migration.md) | reverse-engineering a vendor API to migrate years of maintenance history |
+| [`15-billing-quote-tools.md`](15-billing-quote-tools.md) | billing detail view, revenue dashboard, quote calculator, spreadsheet functions |
+| [`16-dispatch-tools.md`](16-dispatch-tools.md) | dispatch board, a browser extension, a "no data means unknown" bug fixed twice |
+| [`17-directory-contacts.md`](17-directory-contacts.md) | one customer identity unified across every channel |
 | [`05-seo-ads.md`](05-seo-ads.md) | technical SEO audit, paid search campaign setup |
 | [`06-architecture-viz.md`](06-architecture-viz.md) | internal tool: live system map of every data source feeding the company DB |
 | [`07-process.md`](07-process.md) | honest account of how the human/AI split actually worked, session to session |
+
+### not the job
+
+| file | covers |
+|---|---|
 | [`08-personal-site.md`](08-personal-site.md) | personal site, not job work, included because it's real and ongoing |
 | [`09-ongodnocap.md`](09-ongodnocap.md) | a joke project (parody investment firm) built with real technical discipline anyway |
 
