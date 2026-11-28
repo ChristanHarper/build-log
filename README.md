@@ -14,13 +14,15 @@ Not a demo. Not a tutorial. A record of what got built, what broke, what I
 directed vs what the AI wrote, and what I actually learned doing it.
 
 ```
-COMMITS (job account, neumannlimo):    639
-COMMITS (personal account, this one):  73+ across personal-site,
-                                        ongodnocap, and older coursework
+COMMITS (job account, neumannlimo):    1,064 (as of 2026-11-27)
+COMMITS (personal account, this one):  140+ across personal-site, a game,
+                                        a shop site, ongodnocap, and older
+                                        coursework
 REPOS:                                 2 active job repos (portal +
                                         internal docs/ops), 1 dormant
-                                        sandbox, 2 active personal repos
+                                        sandbox, 4 active personal repos
 SPAN:                                  2026-05-11 to present, ongoing
+LAST UPDATED:                          2026-11-27
 ```
 
 ## short on time, read these four
@@ -86,6 +88,15 @@ Grouped below by subject instead, for actual navigation.
 | [`17-directory-contacts.md`](17-directory-contacts.md) | one customer identity unified across every channel |
 | [`05-seo-ads.md`](05-seo-ads.md) | technical SEO audit, paid search campaign setup |
 | [`06-architecture-viz.md`](06-architecture-viz.md) | internal tool: live system map of every data source feeding the company DB |
+| [`19-valet-portal.md`](19-valet-portal.md) | gig-staff shift portal, pay periods, GPS punches, two-way vendor sync |
+| [`20-client-portals.md`](20-client-portals.md) | client trip portal, booking portal on the vendor's own login, gmail add-on |
+| [`21-shuttle-rfp-demo.md`](21-shuttle-rfp-demo.md) | a working shuttle system built to answer an RFP, two security bugs, not won |
+| [`22-hr-platform.md`](22-hr-platform.md) | HR onboarding in legal order, job-role access, employee files |
+| [`23-dispatch-pricing.md`](23-dispatch-pricing.md) | dispatch board round two, weekly board, quote calculator, dynamic pricing |
+| [`24-ops-reliability.md`](24-ops-reliability.md) | vendor blocks, rate limits, "sent" vs delivered, backups |
+| [`25-tours-marketing.md`](25-tours-marketing.md) | second public brand on its own domain, paused on a regulatory question |
+| [`26-workbench.md`](26-workbench.md) | dashboard for managing AI sessions, staff requests with an allowlist boundary |
+| [`27-seo-location-pages.md`](27-seo-location-pages.md) | city x service pages gated by trip evidence |
 | [`07-process.md`](07-process.md) | honest account of how the human/AI split actually worked, session to session |
 
 ### not the job
@@ -93,6 +104,7 @@ Grouped below by subject instead, for actual navigation.
 | file | covers |
 |---|---|
 | [`08-personal-site.md`](08-personal-site.md) | personal site, not job work, included because it's real and ongoing |
+| [`28-personal-fall.md`](28-personal-fall.md) | trading bot panel, drum shop site, TV game show, site redesign |
 | [`09-ongodnocap.md`](09-ongodnocap.md) | a joke project (parody investment firm) built with real technical discipline anyway |
 
 ## how to read the entries

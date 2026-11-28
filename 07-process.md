@@ -62,10 +62,24 @@ not buried:
   as UTC, displaying one day early
 - 16: "no data" from a lookup defaulting to a positive answer instead of
   an explicit unknown state
+- 20: the same bug again, an unknown trip status shown as "Booked"
+- 20: a login lockout design that would have let one attacker lock out
+  every client
+- 21: a rider portal that accepted any run id (IDOR)
+- 24: a commit-all that swept other people's unfinished work into a
+  deploy
+- 24: SMS reported "sent" for days while carriers were blocking it
+- 25: a public itinerary that could expose a street address
 
-None of these were caught by the AI reviewing its own work in isolation.
-Every one was caught because a human looked at the actual result, in the
-actual system, and said it was wrong.
+Through August, none of these were caught by the AI reviewing its own
+work in isolation. Every one was caught because a human looked at the
+actual result, in the actual system, and said it was wrong.
+
+From September on that changed in one specific way: a separate AI
+security review pass before deploy became routine, and it caught the IDOR
+in 21, the token leak in 21, and the lockout design in 20. The rest of the
+later corrections (20's "Booked" default, 24's SMS, 24's commit-all) were
+still caught by a human looking at the real result.
 
 ## what actually changed over three months
 
